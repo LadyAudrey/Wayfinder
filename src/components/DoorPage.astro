@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+interface Props {
+  name: string;
+  recognition: string;
+  confession: string;
+  permission: string;
+  reflection: string;
+  prev?: { slug: string; name: string };
+  next?: { slug: string; name: string };
+}
+
+const { name, recognition, confession, permission, reflection, prev, next } = Astro.props;
+const lower = name.toLowerCase();
+---
+<BaseLayout title={`${name} — The Wayfinder Practice`}>
+  <article>
+    <section class="container-prose pt-24 pb-16">
+      <p class="eyebrow mb-8">{name}</p>
+      <p class="font-serif text-3xl md:text-4xl text-forest-800 leading-snug">
+        {recognition}
+      </p>
+    </section>
+
+    <section class="bg-parchment-100/60 border-y border-forest-100/60 py-20">
+      <div class="container-prose">
+        <p class="font-serif italic text-3xl md:text-4xl text-forest-800 leading-snug">
+          &ldquo;{confession}&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <section class="container-prose py-20">
+      <p class="text-xl text-ink leading-relaxed font-serif">
+        {permission}
+      </p>
+    </section>
+
+    <section class="bg-forest-800 text-parchment-50 py-24">
+      <div class="container-prose">
+        <p class="font-serif text-3xl md:text-4xl leading-snug italic text-parchment-50">
+          {reflection}
+        </p>
+      </div>
+    </section>
+
+    <section class="container-prose py-20 text-center">
+      <a href={`${base}/walk-with-jennifer`} class="btn-primary">
+        Begin with {lower}
+      </a>
+    </section>
+
+    <nav class="container-wide pb-16 flex justify-between text-sm tracking-wider uppercase text-ink-mute">
+      {prev ? (
+        <a href={`${base}/doors/${prev.slug}`} class="hover:text-copper-700">← {prev.name}</a>
+      ) : <span></span>}
+      <a href={`${base}/the-map`} class="hover:text-copper-700">The Map</a>
+      {next ? (
+        <a href={`${base}/doors/${next.slug}`} class="hover:text-copper-700">{next.name} →</a>
+      ) : <span></span>}
+    </nav>
+  </article>
+</BaseLayout>

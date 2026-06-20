@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-parchment-50 text-ink antialiased;
+    font-feature-settings: "ss01", "kern";
+  }
+
+  body {
+    @apply font-sans leading-relaxed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-forest-800;
+    font-feature-settings: "lnum";
+  }
+
+  ::selection {
+    @apply bg-copper-200 text-ink;
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto max-w-2xl px-6;
+  }
+  .container-wide {
+    @apply mx-auto max-w-5xl px-6;
+  }
+  .eyebrow {
+    @apply uppercase tracking-widest text-xs text-copper-700 font-sans;
+  }
+  .btn-primary {
+    @apply inline-block border border-forest-700 bg-forest-700 text-parchment-50 px-6 py-3 text-sm tracking-wider uppercase transition hover:bg-forest-800 hover:border-forest-800;
+  }
+  .btn-ghost {
+    @apply inline-block border border-forest-700 text-forest-800 px-6 py-3 text-sm tracking-wider uppercase transition hover:bg-forest-700 hover:text-parchment-50;
+  }
+}

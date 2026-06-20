@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="About Jennifer — The Wayfinder Practice">
+  <section class="container-prose pt-24 pb-12">
+    <p class="eyebrow mb-6">About</p>
+    <h1 class="font-serif text-4xl md:text-5xl text-forest-800 leading-tight">
+      I'm Jennifer.<br/>
+      I'm the one who asks the question.
+    </h1>
+  </section>
+
+  <section class="container-prose py-12 space-y-6 text-lg text-ink-soft leading-relaxed">
+    <p>
+      I work with people who have already done a great deal of work — therapy,
+      books, programs, retreats, years of looking inward — and who still find
+      themselves stuck in places that no amount of effort has resolved.
+    </p>
+    <p>
+      What I have learned is that the stuckness is rarely a sign of failure.
+      It is usually a sign that the next layer is not something to push
+      through, but something to <em>be with</em> — and that doing that alone
+      is almost impossible.
+    </p>
+    <p>
+      My practice is rooted in a methodology I call <em>Emotional Alchemy</em>:
+      the slow, careful work of letting feelings become information instead of
+      enemies, and letting the parts of you that have been working very hard
+      finally be heard.
+    </p>
+    <p class="font-serif italic text-forest-800 text-xl pt-4">
+      I would rather sit with you in something real than perform expertise at
+      you across a desk.
+    </p>
+  </section>
+
+  <section class="container-prose py-20 text-center">
+    <a href={`${base}/walk-with-jennifer`} class="btn-primary">Walk With Jennifer</a>
+  </section>
+</BaseLayout>

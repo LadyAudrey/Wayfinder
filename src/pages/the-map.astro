@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DoorIcon from '../components/DoorIcon.astro';
+import { doors } from '../data/doors';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="The Map — The Wayfinder Practice">
+  <section class="container-prose pt-24 pb-12 text-center">
+    <p class="eyebrow mb-6">The Map</p>
+    <h1 class="font-serif text-4xl md:text-5xl text-forest-800 mb-8">
+      Five doors.<br/>One world.
+    </h1>
+    <p class="text-ink-soft text-lg">
+      You do not need to know which door is right. You only need to notice
+      which one your shoulders already lean toward.
+    </p>
+  </section>
+
+  <section class="container-wide py-12">
+    <ul class="divide-y divide-forest-100/80">
+      {doors.map(door => (
+        <li>
+          <a href={`${base}/doors/${door.slug}`} class="group flex items-center gap-6 md:gap-10 py-8 md:py-10 transition">
+            <div class="text-forest-700 group-hover:text-copper-600 transition-colors duration-300 shrink-0 w-20 md:w-28">
+              <DoorIcon type={door.type} class="w-full h-auto group-hover:-translate-y-0.5 transition-transform duration-300" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-serif text-2xl md:text-4xl text-forest-800 group-hover:text-copper-700 transition-colors duration-300">
+                {door.name}
+              </p>
+              <p class="mt-2 font-serif italic text-ink-soft text-base md:text-xl leading-snug">
+                {door.invitation}
+              </p>
+            </div>
+            <span class="hidden md:block text-2xl text-copper-700 group-hover:text-copper-800 group-hover:translate-x-1 transition shrink-0">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-prose py-20 text-center">
+    <p class="text-ink-soft font-serif italic text-lg">
+      The doors are entry points and outcomes both. You may walk through
+      one and find yourself near another.
+    </p>
+    <p class="mt-10">
+      <a href={`${base}/walk-with-jennifer`} class="btn-ghost">Walk with Jennifer</a>
+    </p>
+  </section>
+</BaseLayout>

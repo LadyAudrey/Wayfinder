@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const offerings = [
+  {
+    name: 'Regulation & Clarity Session',
+    blurb: 'A single 60-minute session for when something is loud, unclear, or stuck. We slow it down together and find the next honest step.',
+    note: 'Single session',
+  },
+  {
+    name: 'Single Session',
+    blurb: 'A standalone session for ongoing exploration, when you want company in something specific without committing to a longer arc.',
+    note: 'Single session',
+  },
+  {
+    name: 'Multi-Session Package',
+    blurb: 'A series of sessions for work that wants more room than one conversation can hold. Spaced to give your life time to respond.',
+    note: 'Packages available',
+  },
+];
+---
+<BaseLayout title="Walk With Jennifer — The Wayfinder Practice">
+  <section class="container-prose pt-24 pb-12">
+    <p class="eyebrow mb-6">Walk With Jennifer</p>
+    <h1 class="font-serif text-4xl md:text-5xl text-forest-800 leading-tight">
+      Not answers.<br/>
+      Not instructions.<br/>
+      Not fixing.
+    </h1>
+    <p class="mt-8 text-xl font-serif italic text-copper-700">
+      I help you find a path.
+    </p>
+  </section>
+
+  <section class="container-prose py-12">
+    <p class="text-lg text-ink-soft leading-relaxed">
+      Working with me looks like sitting down with someone who is not afraid of
+      what you are carrying. We move slowly enough to notice what is actually
+      true, and gently enough that nothing has to be performed. I will ask
+      questions nobody else has asked you. You will not be rushed toward an
+      answer.
+    </p>
+    <p class="mt-6 text-lg text-ink-soft leading-relaxed">
+      Most clients arrive having already done a great deal of work. The
+      sessions are not about adding more. They are about hearing the part of
+      you that already knows.
+    </p>
+  </section>
+
+  <section class="bg-parchment-100/60 border-y border-forest-100/60 py-20">
+    <div class="container-wide">
+      <p class="eyebrow text-center mb-10">Ways to begin</p>
+      <ul class="grid md:grid-cols-3 gap-6">
+        {offerings.map(o => (
+          <li class="bg-parchment-50 border border-forest-100 p-8 flex flex-col">
+            <p class="text-xs uppercase tracking-widest text-copper-700 mb-3">{o.note}</p>
+            <h3 class="font-serif text-2xl text-forest-800 mb-4">{o.name}</h3>
+            <p class="text-ink-soft text-sm leading-relaxed flex-1">{o.blurb}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="text-center mt-12">
+        <a href={`${base}/contact`} class="btn-primary">Reach out</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="container-prose py-20 text-center">
+    <p class="font-serif italic text-xl text-ink-soft">
+      &ldquo;The question gently opens the armor.&rdquo;
+    </p>
+  </section>
+</BaseLayout>
