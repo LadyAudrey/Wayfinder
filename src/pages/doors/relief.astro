@@ -1,11 +1,452 @@
 ---
-import DoorPage from '../../components/DoorPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<DoorPage
-  name="Relief"
-  recognition="It has been a long time since you put anything down. You did not arrive tired today. You came in already tired."
-  confession="I can't keep doing this."
-  permission="Exhaustion is not a personal failure. Your nervous system is doing exactly what it learned to do. The way you have been holding all of this was never going to be sustainable, and that is not a flaw in you."
-  reflection="What are you carrying that was never meant to be carried alone?"
-  next={{ slug: 'clarity', name: 'Clarity' }}
-/>
+<BaseLayout title="Relief — The Wayfinder Practice" bare>
+  <div id="passage" class="passage" data-step="0">
+    <!-- ambient light that grows as you move toward the far side -->
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- quiet way out — never trapped -->
+    <a href={`${base}/the-map`} class="exit" aria-label="Leave the door and return to the map">
+      <span class="exit-mark">✦</span>
+      <span class="exit-label">the map</span>
+    </a>
+
+    <!-- ROOM 0 — Threshold / arrival -->
+    <section class="room is-active" data-room="0" aria-label="Arrival">
+      <p class="eyebrow">The Door of Relief</p>
+      <p class="line-lg">When was the last time you let yourself put any of it down?</p>
+      <p class="line-sm mt-8">Take your time. There is no rush on the other side of this door.</p>
+      <button class="advance mt-12" data-next>Step inside</button>
+    </section>
+
+    <!-- ROOM 1 — Recognition -->
+    <section class="room" data-room="1" aria-label="Recognition" hidden>
+      <p class="line-md">You did not arrive tired today.</p>
+      <p class="line-md mt-3">You came in <em>already</em> tired.</p>
+      <p class="line-sm mt-8">It has been a long time since you set anything down — long enough that the weight has started to feel like it is simply part of you.</p>
+      <button class="advance mt-12" data-next>Go on</button>
+    </section>
+
+    <!-- ROOM 2 — Confession -->
+    <section class="room" data-room="2" aria-label="Confession" hidden>
+      <p class="label">the thing you don't say out loud</p>
+      <p class="line-lg italic mt-6">&ldquo;I can't keep doing this.&rdquo;</p>
+      <p class="line-sm mt-8">You are allowed to have said it. Even just to yourself. Even just here.</p>
+      <button class="advance mt-12" data-next>Stay a moment</button>
+    </section>
+
+    <!-- ROOM 3 — Permission -->
+    <section class="room" data-room="3" aria-label="Permission" hidden>
+      <p class="line-md">Exhaustion is not a personal failure.</p>
+      <p class="line-md mt-4">Your nervous system is doing exactly what it learned to do.</p>
+      <p class="line-md mt-4">The way you have been holding all of this was never going to be sustainable — and that is not a flaw in you.</p>
+      <button class="advance mt-12" data-next>Breathe</button>
+    </section>
+
+    <!-- ROOM 4 — Reflection -->
+    <section class="room" data-room="4" aria-label="Reflection" hidden>
+      <p class="label">one question</p>
+      <p class="line-lg mt-6">What are you carrying that was never meant to be carried alone?</p>
+      <p class="line-sm mt-8">You don't have to answer it now. Just let it be asked.</p>
+      <button class="advance mt-12" data-next>Continue</button>
+    </section>
+
+    <!-- ROOM 5 — Waypoint (interactive) -->
+    <section class="room" data-room="5" aria-label="A waypoint" hidden>
+      <p class="label">a waypoint</p>
+      <p class="line-md mt-6">For just a moment, set one thing down.</p>
+
+      <form id="setdown-form" class="setdown">
+        <label class="sr-only" for="setdown-input">Name one thing you are carrying</label>
+        <input
+          id="setdown-input"
+          class="setdown-input"
+          type="text"
+          autocomplete="off"
+          placeholder="the thing you're carrying…"
+          maxlength="80"
+        />
+        <div class="setdown-actions">
+          <button type="submit" class="advance">Set it down</button>
+          <button type="button" class="text-link" data-skip>I'm not ready to name it</button>
+        </div>
+      </form>
+
+      <div id="setdown-release" class="release" hidden>
+        <div class="breath" aria-hidden="true">
+          <span class="breath-ring" id="breath-ring"></span>
+          <p class="drift" id="drift-text"></p>
+        </div>
+        <p class="line-sm breath-cue" id="breath-cue"></p>
+        <button class="advance mt-10" id="release-continue" data-next hidden>Continue</button>
+      </div>
+    </section>
+
+    <!-- ROOM 6 — Invitation (the far side / light) -->
+    <section class="room" data-room="6" aria-label="Invitation" hidden>
+      <p class="line-md">You have reached the far side of this door.</p>
+      <p class="line-sm mt-6">Relief is not a place you arrive once. It is something you practice returning to. When you are ready, there are a few ways to go on.</p>
+
+      <div class="paths mt-12">
+        <a href={`${base}/walk-with-jennifer`} class="path path-primary">Walk with Jennifer</a>
+        <a href={`${base}/the-map`} class="path">Return to the map</a>
+        <a href={`${base}/doors/clarity`} class="path">Step through another door — Clarity</a>
+        <button class="path path-quiet" data-restart>Begin again</button>
+      </div>
+    </section>
+
+    <!-- progress: quiet waypoints, not a score -->
+    <nav class="progress" aria-label="Progress through the door">
+      <button class="back" data-back aria-label="Step back" hidden>←</button>
+      <ol class="dots">
+        <li class="dot is-current" data-dot="0"></li>
+        <li class="dot" data-dot="1"></li>
+        <li class="dot" data-dot="2"></li>
+        <li class="dot" data-dot="3"></li>
+        <li class="dot" data-dot="4"></li>
+        <li class="dot" data-dot="5"></li>
+        <li class="dot" data-dot="6"></li>
+      </ol>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .passage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    color: #f4eedf;
+    background: linear-gradient(160deg, #0c150f 0%, #15241b 100%);
+    transition: background 1400ms ease;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 118%, rgba(200, 140, 70, 0.55), rgba(200,140,70,0) 60%);
+    opacity: 0;
+    transition: opacity 1400ms ease;
+  }
+
+  .room {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 7rem;
+    max-width: 44rem;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 800ms ease, transform 800ms ease;
+    pointer-events: none;
+  }
+  .room.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .room[hidden] { display: none; }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.72rem;
+    color: rgba(216, 150, 106, 0.9);
+    margin-bottom: 2.25rem;
+  }
+  .label {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.68rem;
+    color: rgba(244, 238, 223, 0.5);
+  }
+
+  .line-lg { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.2; font-weight: 500; }
+  .line-md { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 3.6vw, 2rem); line-height: 1.35; }
+  .line-sm { font-size: 1rem; line-height: 1.7; color: rgba(244, 238, 223, 0.72); max-width: 32rem; }
+  .italic { font-style: italic; }
+  em { font-style: italic; color: #e8bd9b; }
+
+  .advance {
+    font-family: 'Inter', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    color: #f4eedf;
+    border: 1px solid rgba(216, 150, 106, 0.55);
+    padding: 0.85rem 1.9rem;
+    background: transparent;
+    cursor: pointer;
+    transition: background 300ms ease, border-color 300ms ease, color 300ms ease;
+  }
+  .advance:hover { background: rgba(216, 150, 106, 0.9); border-color: transparent; color: #15241b; }
+
+  /* waypoint interaction */
+  .setdown { margin-top: 2.5rem; width: 100%; max-width: 28rem; }
+  .setdown-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(244, 238, 223, 0.35);
+    color: #f4eedf;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 0.5rem 0.25rem;
+    outline: none;
+    transition: border-color 300ms ease;
+  }
+  .setdown-input:focus { border-color: rgba(216, 150, 106, 0.8); }
+  .setdown-input::placeholder { color: rgba(244, 238, 223, 0.3); font-style: italic; }
+  .setdown-actions { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; margin-top: 2rem; }
+
+  .text-link {
+    background: none; border: none; cursor: pointer;
+    color: rgba(244, 238, 223, 0.55);
+    font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .text-link:hover { color: rgba(244, 238, 223, 0.85); }
+
+  .release { display: flex; flex-direction: column; align-items: center; }
+
+  .breath {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    width: 17rem; height: 17rem;
+  }
+  .breath-ring {
+    position: absolute;
+    width: 6.5rem; height: 6.5rem; border-radius: 50%;
+    border: 1px solid rgba(216, 150, 106, 0.45);
+    box-shadow: inset 0 0 45px rgba(216, 150, 106, 0.18), 0 0 34px rgba(216, 150, 106, 0.12);
+    transform: scale(1); opacity: 0.85;
+    transition: transform 4200ms ease-in-out, opacity 4200ms ease-in-out;
+  }
+  .breath-ring.inhale { transform: scale(1.75); opacity: 1; }
+  .breath-ring.exhale {
+    transform: scale(0.5); opacity: 0.12;
+    transition: transform 5200ms ease-in, opacity 5200ms ease-in;
+  }
+  .drift {
+    position: relative; z-index: 1;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.55rem; line-height: 1.3; color: #e8bd9b;
+    max-width: 14rem;
+    transform: translateY(0) scale(1); opacity: 1; filter: blur(0);
+    transition: transform 5200ms ease-in, opacity 5200ms ease-in, filter 5200ms ease-in;
+  }
+  .drift.releasing {
+    transform: translateY(120px) scale(0.9);
+    opacity: 0; filter: blur(9px);
+  }
+  .breath-cue {
+    min-height: 1.7rem;
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+  .breath-cue.fading { opacity: 0; }
+
+  /* invitation paths */
+  .paths { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 26rem; }
+  .path {
+    display: block; width: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.06em; font-size: 0.9rem;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid rgba(42, 69, 48, 0.35);
+    color: #2a4530; background: transparent; cursor: pointer;
+    transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+  }
+  .path:hover { border-color: rgba(122, 69, 31, 0.6); color: #7a451f; }
+  .path-primary { background: #2a4530; color: #f4eedf; border-color: #2a4530; }
+  .path-primary:hover { background: #1f3527; color: #f4eedf; }
+  .path-quiet { border: none; color: rgba(42, 69, 48, 0.6); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* exit + progress chrome */
+  .exit {
+    position: absolute; top: 1.6rem; left: 1.6rem; z-index: 10;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: rgba(244, 238, 223, 0.55); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+    transition: color 300ms ease;
+  }
+  .exit:hover { color: rgba(244, 238, 223, 0.9); }
+  .exit-mark { color: rgba(216, 150, 106, 0.9); }
+
+  .progress {
+    position: absolute; bottom: 1.9rem; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center; gap: 1.25rem;
+  }
+  .back { background: none; border: none; cursor: pointer; color: rgba(244,238,223,0.55); font-size: 1.1rem; line-height: 1; }
+  .back:hover { color: rgba(244,238,223,0.9); }
+  .dots { display: flex; align-items: center; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(244, 238, 223, 0.22); transition: background 500ms ease, transform 500ms ease; }
+  .dot.is-done { background: rgba(216, 150, 106, 0.55); }
+  .dot.is-current { background: rgba(216, 150, 106, 1); transform: scale(1.5); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* far side: the room fills with light, ink goes dark */
+  .passage[data-step="6"] { color: #2a2a26; }
+  .passage[data-step="6"] .exit { color: rgba(42,69,48,0.55); }
+  .passage[data-step="6"] .exit:hover { color: rgba(42,69,48,0.9); }
+  .passage[data-step="6"] .dot { background: rgba(42,69,48,0.2); }
+  .passage[data-step="6"] .dot.is-done { background: rgba(122,69,31,0.5); }
+  .passage[data-step="6"] .dot.is-current { background: rgba(122,69,31,1); }
+  .passage[data-step="6"] .back { color: rgba(42,69,48,0.5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .passage, .glow, .room { transition-duration: 200ms; }
+    .room { transform: none; }
+  }
+</style>
+
+<script>
+  const passage = document.getElementById('passage') as HTMLElement;
+  const rooms = Array.from(document.querySelectorAll<HTMLElement>('.room'));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('.dot'));
+  const backBtn = document.querySelector<HTMLButtonElement>('[data-back]')!;
+  const glow = document.querySelector<HTMLElement>('.glow')!;
+
+  // background arc: dark, heavy → warm → bloom of light on the far side
+  const backgrounds = [
+    'linear-gradient(160deg, #0c150f 0%, #15241b 100%)',
+    'linear-gradient(160deg, #15241b 0%, #1f3527 100%)',
+    'linear-gradient(160deg, #172519 0%, #24402c 100%)',
+    'linear-gradient(160deg, #1f3527 0%, #34563c 100%)',
+    'linear-gradient(160deg, #26361f 0%, #446e4d 100%)',
+    'linear-gradient(160deg, #34563c 0%, #7a451f 100%)',
+    'linear-gradient(160deg, #f4e0cf 0%, #faf7f0 100%)',
+  ];
+
+  const LAST = rooms.length - 1;
+  let step = 0;
+  let locked = false; // holds the visitor inside the release ritual
+
+  function render() {
+    rooms.forEach((room, i) => {
+      const active = i === step;
+      room.hidden = false;
+      room.classList.toggle('is-active', active);
+      // keep non-active rooms out of the tab order without display:none flicker
+      if (!active) {
+        window.setTimeout(() => {
+          if (!room.classList.contains('is-active')) room.hidden = true;
+        }, 800);
+      }
+    });
+
+    passage.dataset.step = String(step);
+    passage.style.background = backgrounds[step];
+    glow.style.opacity = String(Math.min(step / LAST, 1) * 0.9);
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-done', i < step);
+      dot.classList.toggle('is-current', i === step);
+    });
+
+    backBtn.hidden = step === 0;
+
+    const active = rooms[step];
+    const focusTarget = active.querySelector<HTMLElement>('input, [data-next], .path-primary');
+    if (focusTarget && focusTarget.tagName === 'INPUT') {
+      window.setTimeout(() => focusTarget.focus(), 400);
+    }
+  }
+
+  function goTo(n: number) {
+    if (locked) return; // can't move while a release is underway
+    step = Math.max(0, Math.min(LAST, n));
+    render();
+  }
+  const next = () => goTo(step + 1);
+
+  document.querySelectorAll('[data-next]').forEach((el) =>
+    el.addEventListener('click', next)
+  );
+  backBtn.addEventListener('click', () => goTo(step - 1));
+  document.querySelector('[data-restart]')?.addEventListener('click', () => goTo(0));
+
+  // keyboard: advance with Enter / → when not typing in the input
+  document.addEventListener('keydown', (e) => {
+    const typing = (e.target as HTMLElement)?.tagName === 'INPUT';
+    if (typing) return;
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { if (step < LAST) next(); }
+    if (e.key === 'ArrowLeft') { if (step > 0) goTo(step - 1); }
+  });
+
+  // waypoint: name a weight, then be held through a slow breath while it
+  // sinks and dissolves. nothing is stored, and you cannot rush past it.
+  const form = document.getElementById('setdown-form') as HTMLFormElement;
+  const input = document.getElementById('setdown-input') as HTMLInputElement;
+  const release = document.getElementById('setdown-release') as HTMLElement;
+  const ring = document.getElementById('breath-ring') as HTMLElement;
+  const driftText = document.getElementById('drift-text') as HTMLElement;
+  const cue = document.getElementById('breath-cue') as HTMLElement;
+  const continueBtn = document.getElementById('release-continue') as HTMLElement;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scale = reduce ? 0.35 : 1; // shorten the ritual, but keep its shape
+  const ms = (n: number) => Math.round(n * scale);
+  const wait = (n: number) => new Promise((r) => window.setTimeout(r, ms(n)));
+
+  function setCue(text: string) {
+    cue.classList.add('fading');
+    window.setTimeout(() => {
+      cue.textContent = text;
+      cue.classList.remove('fading');
+    }, 320);
+  }
+
+  async function releaseWeight(named: boolean) {
+    const value = input.value.trim();
+    driftText.textContent = named && value ? value : 'the weight you could not name';
+    form.hidden = true;
+    release.hidden = false;
+    locked = true;
+
+    // settle — let them feel it sitting there
+    setCue('Feel the weight of it, just for a moment.');
+    await wait(2600);
+
+    // inhale
+    ring.classList.add('inhale');
+    setCue('Breathe in…');
+    await wait(4200);
+
+    // exhale — the weight sinks and dissolves on the out-breath
+    setCue('…and slowly let it go.');
+    ring.classList.remove('inhale');
+    ring.classList.add('exhale');
+    driftText.classList.add('releasing');
+    await wait(5200);
+
+    // set down
+    setCue(named
+      ? 'It will still be there if you want it. For now, you have set it down.'
+      : 'You do not have to name it to set it down. It can wait.');
+    locked = false;
+    await wait(900);
+    continueBtn.hidden = false;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    releaseWeight(true);
+  });
+  document.querySelector('[data-skip]')?.addEventListener('click', () => releaseWeight(false));
+
+  render();
+</script>
